@@ -1,0 +1,122 @@
+/* ======= 1. VARIÁVEIS (fontes num lugar só) ===== */
+:root {
+    --papel: #EEF1F4;
+    --tinta: #14202b;
+    --petroleo: #0F6E7A;
+    --ambar: #F2B134;
+    --branco: #5C6B77;
+    --cinza: #D3DAE0;
+    --linha: #D3DAE0;
+    --erro: #B3261E;
+    --fonte-titulo: "Bricolage Grotesque" ,
+    --fonte-textto: "Figtree" , System-ui, s
+}
+
+/* ===== 2. RESET BÁSICA ==== */
+* box-sizing: border-box; margin: 0; p [hidden] { display: none !important; }
+
+body {
+    font-family: var(--fonte-texto);
+    background: var(--papel);
+    color: var(--tinta);
+    line-heigth: 1.5;
+}
+
+/* ==== 3. CASCA DO APP  =====
+Mobile-first: ocupo tela toda no celular.
+No computador, vira uma "coluna de celular" centralizada. */
+.app {
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var (--branco);
+    display: flex;
+    flex-direction: column;
+    position: relativa;
+}
+main { flex: 1; padding: 1rem 1rem 6rem; }
+
+.topo {
+    display: flex; align-items:center; gap: .5rem;
+    padding: 1rem;
+    border-bottom: 2px solid var(--tinta);
+    position: relative;
+}
+.topo h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.5rem; }
+.btn-icone { background: none; border: 0; font-size: 1.6rem; cursor: pointer; min-width: 44px; min-height: 44px; }
+
+h2 { font-family: var(--fonte-titulo); font-size: 1.4rem; margin: .5rem 0 1rem; }
+
+/*=== 4. TELAS (só a .ativo aparece) ==== */
+.tela { display: none; }
+.tela.ativa { display: block; }
+
+/* ==== 5. BUSCA E LISTA ==== */
+.barra-busca { display: flex; gap: .5rem; flex-wrap: wrap; }
+input, select, textarea {
+    font: inherit; width: 100%;
+    padding: .75rem 1rem;
+    border: 2px solid var(--tinta); border-radius: 999px; background: var(--branco);
+}
+textarea { border-radius: 1rem; resize: vertical; }
+.barra-busca input { flex: 1 1 12rem; width: auto; }
+:focus-visible { outline: 3px solid var (--ambar); outline-offset: 2px; }
+
+.chip-regiao {
+    font: inherit; padding: .75rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--petroleo); background: var(--branco); color: var(--petroleo);
+}
+.resultado-info { color: var(--cinza); margin: .75rem 0 .25rem; font-size: .9rem;}
+
+.lista-radios { list-style: none; }
+.lista-radios li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem .25rem; border-bottom: 1px solid var(--linha);
+}
+.lista-radios .nome { font-weight: 600; }
+.lista-radios .genero { color: var(--cinza); font-size: .85rem; }
+.vazio { padding: 2rem 0; color: var(--erro); }
+
+/* ==== 6. Formularios ==== */
+form { display: flex; flex-direction: column; gap: .35rem; }
+label { font-weight: 600; margin-top: .75rem; }
+.erro { color: var(--erro); min-height: 1,1em; font-size: .85rem; }
+input.invalido { border-color: var(--erro); }
+
+.btn-principal {
+    margin-top: 1rem; padding: .9rem; border: 0; border-radius: 99px; cursor: pointer;
+    background: var(--petroleo); color: var(--branco)
+}
+.btn-principal:hover { background: var(--tinta); }
+
+.area-uploud {
+    display: grid; place-items: certer; text-align: center;
+    min-height: 11rem; margin: 0 0 .5rem;
+    border: 2px dashed var(--tinta); border-radius: 1rem; background: var(--papel);
+    font-Weight: 600; 
+}
+.contato { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linha); color: var(--cinza); text-align: center; }
+
+/* ==== 7. MENU INFERIOR ==== */
+.menu-inferior {
+    position: fixed; bottom: 0; left: 50%; transform: tranlatex(-50%);
+    Width: 100%; max-width: 480px;
+    display: flex; justify-content: space-around; align-items: center;
+    padding: .5rem; background: var(--tinta);
+}
+.menu-inferior button {
+    background: none; border: 0; color: var(--branco); font-size: 1.6rem;
+    min-width: 48px; min-height: 48px; cursor: pointer; border-radius: 50%;
+}
+.menu-inferior button.ativo { color: var(--ambar); }
+.menu-inferior .btn-mais { background: var(--ambar); color: var(--tinta); for-weight: 800; }
+
+/* ==== 8. MODAL ==== */
+.fundo-modal {
+    position: fixed; inset: 0; background: rgba(20, 32, 43, .65);
+    display: grid; place-items: center; padding: 1rem; z-index: 10;
+}
+.modal {
+    width: 100%; max-width: 440px; max-height: 80dvh; overflow-y: auto;
+    background: var(--papel); border-radius: 1.25rem; padding: 1.25rem;
+}
