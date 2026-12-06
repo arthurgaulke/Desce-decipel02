@@ -1,104 +1,130 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="Viewport" content="Width=device-Width, initial-sacales=1">
-    <title>Desce Decipel</title>
-    <link rel="preconnect" href="https://fonts.googleaapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wgth@400;600&display=swap" rel="stylesheet">
-    <link rel="stlylesheet" href="design.css">
-    <script scr="script.js"></script>
+    <meta name=""viewport" content="width=divice-width, initial-scale=1.0">
+    <title>Desce Decibel - Rádio Online</title>
+    <link rel="stylesheet" href="design.css">
+    ! --- icones do Google Fonts
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display= swap" rel="stylessheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libx/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="app">
 
-        <!--MEU CABEÇALHO-->
-        <header class="topo"></header>
-            <button class="btn-icone" id="btnVoltar" arial-label="Voltar" hidden>-</button>
-            <h1>Desce Decibel</h1>
-        </header>
-
-        <main>
-            <!-- TELA 1: HOME + BUSCA -->
-            <section class="tela ativa" id="tela-home">
-                <div class=""barra-busca>
-                    <input type="search" id="busca" placeholder="Buscar rádio" arial-label="Buscar">
-                    <button class="chip-regiao" id="btnRegiao">Região: <strong id="regiapAtual">SP</strong></button> 
+    Cabeçalho
+    <header>
+        <div class="header-left">
+            <button class="menu-btn"><i class="fas fa-bars"></i>/button>
+            <div class="logo">
+                <img src="icone.png" alt="Logo Desce Decibel" class="logo-img">
+                <span>Desce Decibel</span>
+            </div>
+        <div class="serach-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Procurar...">
+        </div>
+        <div class="region">
+            <span>Região: SP</span>
+        </div>
+        </div>
+        <div class="header-right">
+            <span class="username">User01</span>
+            <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="avatar">
+        </div>
+    </header>
+    
+    Conteudo Principal
+    <main>
+        Seção 1
+        <section class="radio-section">
+            <h2>Recomendação para você</h2>
+            <div class="radio-grid">
+                Card 1
+                <div class="radio-card">
+                    <imag scr="https://via.placeholder.com/150/4B0082/FFFFFF?text=Nativa" alt="Nativa FM">
+                        <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
                 </div>
-                <p class="resultado-info" id="resultadoInfo"></p>
-                <ul class="lista-radios" id="listaRadios"></ul>
-            </section> 
-            <!-- TELA 2: CADASTRO -->
-             <section class="tela" id="tela-cadastro">
-                <h2>Criar conta</h2>
-                <form id="formCadastro" novalidate>
-                    <label for="email">Email</label>
-                    <input type="email" id="email" required>
-                    <small class="erro" id="erroEmail"></small>
-
-                    <label for="usuario">Usuário</label>
-                    <input type="text" id="usario" required minlength="3">
-                    <small class="erro" id="erroUsuario"></small>
-                    
-                    <label for="senha">Confirmar senha</label>
-                    <input type="password" id="senha" required>
-                    <small class="erro" id="erroSenha"></small>
-
-                    <label for="confirma">Confirmar senha</label>
-                    <input type="password" id="confirma" required>
-                    <small class="erro" id="erroConfirma"></small>
-
-                    <button type="submit" class="btn-principal">Criar conta</button>
-                </form>
-                <div class="contato">
-                    <p>Quer falar com a gente?</p>
-                    <p>contato@descedicibel.com<br>(11) 99999-9999</p>
+                --- Card 2 ---
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=@+" alt="Rádio @+">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
                 </div>
-             </section>
-
-             <!-- TELA 3:ARQUIVO -->
-              <section class="tela" id="tela-upload">
-                <h2>Enviar arquivo</h2>
-                <form id="formUplod" novalidate>
-                    <label class="area-upload" for="arquivo">
-                        <span id="nomeArquivo">Selecionar arquivo</span>
-                    </label>
-                    <input type="file" id="arquivo" accept="audio/*" hidden>
-
-                    <label for="visibilidade">Visiabilidade</label>
-                    <select id="visiabilidade">
-                        <option>Público</option>
-                        <option>Privado</option>
-                    </select>
-
-                    <label for="titulo">Titulo</label>
-                    <input type="text" id="titulo" required>
-
-                    <label for="descricao">Descrição</label>
-                    <textarea id="descrição" rows="3"></textarea>
-                    <small class="erro" id="erroUplouad"></small>
-
-                    <button type="submit" class="btn-principal">Publicar</button>
-                </form>
-              </section>
-        </main>
-
-        <!-- MENU INFERIOR -->
-        <nav class="menu-inferior">
-            <button data-tela="home" class="ativo" aria-label="Início"></button>
-            <button data-tela="upload" class="btn-mais" aria-label="Enviar">+</button>
-            <button data-tela="cadastro" aria-label="Perfil"></button>
-        </nav>
-
-        <!-- MODAL DE REGIÕES-->
-         <div class="fundo-modal" id="modalRegioes" hidden>
-            <div class="modal" role="dialog" aria-label="Regiões"></div>
-            <h2>Regiões</h2>
-            <input type="serch" id="buscaRegiao" placeholder="Buscar estado">
+                --- Card 3 ---
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Globo" alt="Globo FM">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
                 </div>
-         </div>
-    </div>
+                --- Card 4 ---
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Gaucha" alt="Gaúcha">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div>
+        </section>
+        --- Seção 2 ---
+        <section class="radio-section">
+            <h2>Melhores notas</h2>
+            <div class="radio-grid">
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Band" alt="Band FM">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Jovem+Pan" alt="Jovem Pan">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=RB" alt="Rádio RB">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Itatiai" alt="Itatiaia">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div>
+        </section>
+
+        --- Seção 3 ---
+        <section class="radio-section">
+            <h2>Mais compartilhados</h2>
+            <div class="radio-grid">
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=96.5" alt="96.5 FM">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=Universal" alt="Universal">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=107.1" alt="M 107.1">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="radio-card">
+                    <img scr="https://via.placeholder.com/150/80080/FFFFFF?text=CBN" alt="CBN">
+                    <button class="options-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    --- Player Fixo na parte inferior ---
+    <footer class="player-bar">
+        <div class="player-info">
+            <img scr="https://via.plaveholder.com/50/4B0082/FFFFFF?text=Nativa" alt="Capa" class="player-cover">
+            <div class="player-text">
+                <h4>Nativa</h4>
+                <p>Grupo Camargo</p>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="cast-btn"><i class="fas fa-tv"></i></button>
+            <div class="audio-visualizar">
+                <i class="fas fa-wave-square"></i> Representação visual do áudio
+            </div>
+            <button class="play-btn"><i class="fas fa-play"></i></button>
+        </div>
+    </footer>
 
     <script scr="script.js"></script>
 </body>

@@ -1,122 +1,264 @@
-/* ======= 1. VARIÁVEIS (fontes num lugar só) ===== */
-:root {
-    --papel: #EEF1F4;
-    --tinta: #14202b;
-    --petroleo: #0F6E7A;
-    --ambar: #F2B134;
-    --branco: #5C6B77;
-    --cinza: #D3DAE0;
-    --linha: #D3DAE0;
-    --erro: #B3261E;
-    --fonte-titulo: "Bricolage Grotesque" ,
-    --fonte-textto: "Figtree" , System-ui, s
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
 }
-
-/* ===== 2. RESET BÁSICA ==== */
-* box-sizing: border-box; margin: 0; p [hidden] { display: none !important; }
 
 body {
-    font-family: var(--fonte-texto);
-    background: var(--papel);
-    color: var(--tinta);
-    line-heigth: 1.5;
-}
-
-/* ==== 3. CASCA DO APP  =====
-Mobile-first: ocupo tela toda no celular.
-No computador, vira uma "coluna de celular" centralizada. */
-.app {
-    max-width: 480px;
-    min-height: 100dvh;
-    margin: 0 auto;
-    background: var (--branco);
+    background-color: #121212; /* Fundo escuro */
+    color: #ffffff;
     display: flex;
     flex-direction: column;
-    position: relativa;
+    height: 100vh;
+    overflow: hidden; /* Evita rolagem na tela toda */
 }
-main { flex: 1; padding: 1rem 1rem 6rem; }
 
-.topo {
-    display: flex; align-items:center; gap: .5rem;
-    padding: 1rem;
-    border-bottom: 2px solid var(--tinta);
+/* --- HEADER --- */
+header {
+    background-color: #5c1010; /* Vermelho escuro */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 70px;
+    border-bottom: 1px solid #3a0a0a;
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4d4d;
+    text-shadow: 1px 1px 2px black;
+}
+
+.search-bar {
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px;
+    width: 150px;
+}
+
+.region {
+    font-size: 14px;
+    color: #ccc;
+    border-left: 1px solid #888;
+    padding-left: 15px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.username {
+    font-weight: 500;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    object-fit: cover;
+}
+
+/* --- MAIN CONTENT --- */
+main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    padding-bottom: 90px; /* Espaço para o player não cobrir o conteúdo */
+}
+
+.radio-section {
+    margin-bottom: 30px;
+}
+
+.radio-section h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #e0e0e0;
+}
+
+.radio-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- CARDS DAS RÁDIOS --- */
+.radio-card {
     position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #222; /* Fundo caso a imagem falhe */
 }
-.topo h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.5rem; }
-.btn-icone { background: none; border: 0; font-size: 1.6rem; cursor: pointer; min-width: 44px; min-height: 44px; }
 
-h2 { font-family: var(--fonte-titulo); font-size: 1.4rem; margin: .5rem 0 1rem; }
-
-/*=== 4. TELAS (só a .ativo aparece) ==== */
-.tela { display: none; }
-.tela.ativa { display: block; }
-
-/* ==== 5. BUSCA E LISTA ==== */
-.barra-busca { display: flex; gap: .5rem; flex-wrap: wrap; }
-input, select, textarea {
-    font: inherit; width: 100%;
-    padding: .75rem 1rem;
-    border: 2px solid var(--tinta); border-radius: 999px; background: var(--branco);
+.radio-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
 }
-textarea { border-radius: 1rem; resize: vertical; }
-.barra-busca input { flex: 1 1 12rem; width: auto; }
-:focus-visible { outline: 3px solid var (--ambar); outline-offset: 2px; }
 
-.chip-regiao {
-    font: inherit; padding: .75rem 1rem; border-radius: 999px; cursor: pointer;
-    border: 2px solid var(--petroleo); background: var(--branco); color: var(--petroleo);
+.radio-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-.resultado-info { color: var(--cinza); margin: .75rem 0 .25rem; font-size: .9rem;}
 
-.lista-radios { list-style: none; }
-.lista-radios li {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1rem .25rem; border-bottom: 1px solid var(--linha);
+.options-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
 }
-.lista-radios .nome { font-weight: 600; }
-.lista-radios .genero { color: var(--cinza); font-size: .85rem; }
-.vazio { padding: 2rem 0; color: var(--erro); }
 
-/* ==== 6. Formularios ==== */
-form { display: flex; flex-direction: column; gap: .35rem; }
-label { font-weight: 600; margin-top: .75rem; }
-.erro { color: var(--erro); min-height: 1,1em; font-size: .85rem; }
-input.invalido { border-color: var(--erro); }
+.radio-card:hover .options-btn {
+    opacity: 1;
+}
 
-.btn-principal {
-    margin-top: 1rem; padding: .9rem; border: 0; border-radius: 99px; cursor: pointer;
-    background: var(--petroleo); color: var(--branco)
+/* --- PLAYER INFERIOR --- */
+.player-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background-color: #5c2c8f; /* Roxo do player */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.5);
+    z-index: 100;
 }
-.btn-principal:hover { background: var(--tinta); }
 
-.area-uploud {
-    display: grid; place-items: certer; text-align: center;
-    min-height: 11rem; margin: 0 0 .5rem;
-    border: 2px dashed var(--tinta); border-radius: 1rem; background: var(--papel);
-    font-Weight: 600; 
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 250px;
 }
-.contato { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linha); color: var(--cinza); text-align: center; }
 
-/* ==== 7. MENU INFERIOR ==== */
-.menu-inferior {
-    position: fixed; bottom: 0; left: 50%; transform: tranlatex(-50%);
-    Width: 100%; max-width: 480px;
-    display: flex; justify-content: space-around; align-items: center;
-    padding: .5rem; background: var(--tinta);
+.player-cover {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
 }
-.menu-inferior button {
-    background: none; border: 0; color: var(--branco); font-size: 1.6rem;
-    min-width: 48px; min-height: 48px; cursor: pointer; border-radius: 50%;
-}
-.menu-inferior button.ativo { color: var(--ambar); }
-.menu-inferior .btn-mais { background: var(--ambar); color: var(--tinta); for-weight: 800; }
 
-/* ==== 8. MODAL ==== */
-.fundo-modal {
-    position: fixed; inset: 0; background: rgba(20, 32, 43, .65);
-    display: grid; place-items: center; padding: 1rem; z-index: 10;
+.player-text h4 {
+    font-size: 16px;
+    margin-bottom: 3px;
 }
-.modal {
-    width: 100%; max-width: 440px; max-height: 80dvh; overflow-y: auto;
-    background: var(--papel); border-radius: 1.25rem; padding: 1.25rem;
+
+.player-text p {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cast-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.audio-visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff4d4d;
+    font-size: 30px;
+    animation: pulse 1.5s infinite;
+}
+
+.play-btn {
+    background-color: white;
+    color: #5c2c8f;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.play-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Animação do visualizador */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* Scrollbar personalizada */
+main::-webkit-scrollbar {
+    width: 8px;
+}
+main::-webkit-scrollbar-track {
+    background: #121212; 
+}
+main::-webkit-scrollbar-thumb {
+    background: #5c1010; 
+    border-radius: 10px;
 }

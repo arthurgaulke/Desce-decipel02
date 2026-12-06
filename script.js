@@ -1,61 +1,47 @@
-/* ===== 1. DADOS (depois voce pode trocar por uma API) ===== */
-const ESTADOS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"];
+// Pode ja ser integrado a api.
+// Por agora so interage os botoes.
 
-const radios = [
-    { nome: "Rádio Rock", genero: "Rock", regiao: "SP" },
-    { nome: "Rádio Jazz", genero: "Jazz", regiao: "SP" },
-    { nome: "Rap Nacional", genero: "Rap . Racionais MC", regiao: "SP" },
-    { nome: "Sertanejo FM", genero: "Sertanejo", regiao: "GO" },
-    { nome: "Samba Carioca", genero: "Samba", regiao: "RJ" },
-    { nome: "Baião Online", genero: "Forró", regiaO: "PE" }
-];
+document.addEventListenner("DOMContentLoaded", () => {
 
-let regiaoAtual = "SP";
+    //1. Lógica do Botão Play/Pause do player.
+    const playBtn = document.querySelector('.play-btn');
+    let isPlaying = false;
 
-/* ===== 2. ATALHOS PARA ELEMENTOS ===== */
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
+    playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            playBtn.innerHTML = '<i class="fas fa-pause"></1>';
+        // PODAREI A POSIBILIDADE DE AUDIO DA API LOGO LOGO;
+        // audio.play();
+    } else {
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        // audio.pause();
+    }
+    });
 
-/* ===== 3. NAVEGAÇÃO ENTRE TELAS ===== */ 
-funtion mostrarTela(nome) {
-    $$(". tela").forEach((t) => t.classList.remove("ativa"));
-    $("#tela" + nome) .classList.add("ativa");
-    $$(".menu-inferior button").forEach((b) =>
-        b.classList.toggle("ativo", b.dataset.tela === nome))
-    $("#btnVoltar").hidden = nome === "home" && !$("#busca").value;
-}
-$$(".menu-inferior button").forEach((botao) => {
-    botao.addEventListener
-    $("#busca").value = "";
-    mostrarTela(botao.dataset.tela);
-    renderRadios();
+    // 2. Lógica para clicar em um card e carregar no player
+    // (Simulação para você ver como vai funcionar quando a API estiver pronta)
+    const radioCards = document.querySelectorALL('.radio-card');
+
+    radioCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Pega a imagem do card clicado
+            const imgScr = this.querySelector('img').scr;
+
+            // Atualiza a imagem do player inferior
+            document.querySelector('.player-cover').scr = imgScr;
+
+            // Aqui tera o nome da rádio da API atualizada:
+            // document.querySelector('.player-text h4').innertext = nomeDaRadio;
+
+            console.log("Rádio selecionada! Imagem atualizada.");
+        });
 });
 
-/*==== 4. LISTA E BUSCA DE RÁDIOS ==== */
-function renderRadios() {
-    const termo = $("#busca").value.trim().tolowerCase();
-    const filtradas = radios.filter((r) =>
-        r.regiao === regiaoAtual &&
-        (r.nome + " " + r.genero).toLowerCase().includes(termo));
-
-    $("#resultadoInfo"). textContent = termo
-        ? `${filtradas.length} resultados(s) para "${$("#busca").value}`
-        : `Radios em ${regiaoAtual}`;
-
-    $("#listaRadios").innerHTML = filtradas.length
-      ? filtradas.map((r) =>
-            <li>
-                <div><div class="nome">${r.nome}</div><div class="genero"></div>${r.genero}</div>
-            </li>).join("")
-}  
-$("#busca").addEventListener("input", () => {
-    renderRadios();
-    $("#btnVoltar").hidden = !$("#busca").value;
+// 3. Botão de Menu (Simulaçao)
+const menuBtn = document.querySelector('.menu-btn');
+menuBtn.addEventListener('click', () => {
+    alert('Menu lateral será implementado aqui (como na sua 3 imagem).');
 });
 
-/* ==== 5. MODAL DE REGIÕES ==== */
-funtion renderEstados() {
-    const termo = $("#buscaRegiao").value.trim().toloweCase();
-    $("#listaEstados").innerHTML = ESTADOS
-    
-}
+});
