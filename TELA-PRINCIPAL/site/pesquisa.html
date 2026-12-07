@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_pesquisa.css">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="page-pesquisa">
+
+    <!-- MENU LATERAL COM HISTÓRICO -->
+    <div class="overlay-menu" id="overlayMenu" onclick="fecharMenu()"></div>
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <button class="btn-fechar-menu" onclick="fecharMenu()"><i class="fas fa-arrow-left"></i></button>
+        </div>
+        <div class="sidebar-user" onclick="abrirPerfil()">
+            <div class="avatar-icon" id="fotoUsuarioMenu"><i class="fas fa-user-circle"></i></div>
+            <div class="user-info-menu">
+                <span id="nomeUsuarioMenu">Entrar / Cadastrar</span>
+                <small id="tagUsuarioMenu">Clique para acessar</small>
+            </div>
+        </div>
+        <div class="sidebar-historico">
+            <h4><i class="fas fa-history"></i> Ouvidas Recentemente</h4>
+            <ul id="listaHistoricoOuvidas"></ul>
+        </div>
+    </aside>
+
+    <!-- MODAIS -->
+    <div class="modal-overlay" id="modalLoginOverlay" style="display: none;">
+        <div class="modal-login">
+            <h2>Desce Decibel</h2>
+            <div class="login-box">
+                <h3>Login</h3>
+                <label>Email</label><input type="email" id="loginEmail">
+                <label>Senha</label><input type="password" id="loginSenha">
+                <label>Usuário (Nick)</label><input type="text" id="loginUsuario">
+                <button onclick="realizarLogin()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalPerfilOverlay" style="display: none;">
+        <div class="modal-perfil">
+            <div class="perfil-header">
+                <h2>Editar Perfil</h2>
+                <button onclick="fecharModalPerfil()" class="btn-fechar-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="perfil-conteudo">
+                <div class="foto-preview" id="previewFoto"><i class="fas fa-user-circle"></i></div>
+                <div class="form-group"><label>Link da Foto</label><input type="text" id="editFotoUrl"></div>
+                <div class="form-group"><label>Nome de Exibição</label><input type="text" id="editNome"></div>
+            </div>
+            <button class="btn-salvar-perfil" onclick="salvarPerfil()">Salvar Alterações</button>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO DA PESQUISA -->
+    <header class="header-pesquisa">
+        <div class="header-left-pesquisa">
+            <button class="menu-btn" onclick="abrirMenu()"><i class="fas fa-bars"></i></button>
+            <button class="btn-voltar" onclick="window.parent.postMessage({ action: 'navegar', pagina: 'tela_principal.html' }, '*')"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <div class="logo-area"><img src="icone.png" class="logo-img"><span class="nome-site-pesquisa">Desce Decibel</span></div>
+        </div>
+        <div class="header-right" onclick="abrirPerfil()">
+            <span class="username" id="nomeUsuarioHeader">Entrar</span>
+            <div class="avatar-icon" id="fotoUsuarioHeader"><i class="fas fa-user-circle"></i></div>
+        </div>
+    </header>
+
+    <main class="main-pesquisa">
+        <div class="search-container">
+            <div class="barra-pesquisa">
+                <input type="text" id="inputPesquisa" placeholder="Procurar rádio pelo nome..." autocomplete="off">
+                <button onclick="buscarRadiosPesquisa()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="historico-container" id="historicoPesquisa">
+                <h4><i class="fas fa-history"></i> Pesquisas Recentes</h4>
+                <ul id="listaHistorico"></ul>
+            </div>
+        </div>
+        <div class="resultados-pesquisa" id="resultadosPesquisa">
+            <p id="mensagemAvisoPesquisa" style="display: none; color: #ff4d4d; font-size: 18px; font-weight: bold; width: 100%; text-align: center; margin-top: 20px;">Nenhuma rádio encontrada.</p>
+        </div>
+    </main>
+
+    <script src="script_pesquisa.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+body { background-color: #121212; color: white; min-height: 100vh; }
+
+/* CABEÇALHO */
+.header-detalhes { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; border-bottom: 1px solid #333; }
+.btn-voltar, .header-share { background: transparent; border: none; color: white; font-size: 22px; cursor: pointer; }
+.header-info { font-size: 16px; color: #ccc; }
+
+/* CONTEÚDO PRINCIPAL */
+.main-detalhes { padding: 40px 30px; display: flex; justify-content: center; }
+.conteudo-radio { display: flex; gap: 50px; max-width: 1000px; width: 100%; }
+
+/* COLUNA ESQUERDA */
+.col-esquerda { display: flex; flex-direction: column; align-items: center; gap: 20px; flex: 1; }
+.foto-grande-radio { width: 300px; height: 300px; border-radius: 15px; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.controles-radio { margin-top: 10px; }
+.btn-play-grande { background-color: white; color: #121212; border: none; border-radius: 50%; width: 80px; height: 80px; font-size: 30px; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; }
+.btn-play-grande:hover { background-color: #ff4d4d; color: white; transform: scale(1.05); }
+
+.avaliacao-estrelas { display: flex; align-items: center; gap: 10px; background-color: #1e1e1e; padding: 10px 20px; border-radius: 20px; border: 1px solid #333; }
+.avaliacao-estrelas span { font-size: 14px; color: #aaa; }
+.estrelas { display: flex; gap: 5px; }
+.estrelas i { font-size: 20px; cursor: pointer; color: #888; transition: 0.2s; }
+.estrelas i:hover { transform: scale(1.2); }
+
+/* COLUNA DIREITA */
+.col-direita { flex: 1.5; display: flex; flex-direction: column; }
+.col-direita h2 { font-size: 28px; font-weight: bold; margin-bottom: 20px; }
+.botoes-acao { display: flex; flex-direction: column; gap: 10px; width: 200px; margin-bottom: 30px; }
+.btn-acao { background-color: #1e1e1e; color: white; border: 1px solid #444; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 14px; text-align: left; transition: 0.2s; }
+.btn-acao:hover { background-color: #333; border-color: #666; }
+
+.info-texto { background-color: #1e1e1e; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+.info-texto p { font-size: 15px; line-height: 1.6; color: #ccc; }
+
+/* RESPONSIVIDADE PÁGINA DE DETALHES DA RÁDIO */
+@media (max-width: 768px) {
+    .main-detalhes {
+        padding: 20px 15px;
+    }
+    
+    /* Transforma as duas colunas em uma só (empilhadas) */
+    .conteudo-radio {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .col-esquerda {
+        width: 100%;
+    }
+    
+    .foto-grande-radio {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .btn-play-grande {
+        width: 65px;
+        height: 65px;
+        font-size: 24px;
+    }
+    
+    .col-direita {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .col-direita h2 {
+        font-size: 22px;
+    }
+    
+    /* Alinha os botões de ação lado a lado ou em formato de grade */
+    .botoes-acao {
+        width: 100%;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn-acao {
+        flex: 1;
+        min-width: 100px;
+        text-align: center;
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .info-texto {
+        text-align: left;
+        padding: 15px;
+    }
+}

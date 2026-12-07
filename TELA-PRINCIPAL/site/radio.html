@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_radio.css">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header-detalhes">
+        <button class="btn-voltar" onclick="window.parent.postMessage({ action: 'navegar', pagina: 'tela_principal.html' }, '*')">
+            <i class="fas fa-arrow-left"></i> Voltar</button>
+        <div class="header-info">Rádio</div>
+        <div class="header-share">
+            <i class="fas fa-share-alt"></i>
+        </div>
+    </header>
+
+    <main class="main-detalhes">
+        
+        <!-- ÁREA DO CONTEÚDO (2 Colunas) -->
+        <div class="conteudo-radio">
+            
+            <!-- COLUNA ESQUERDA: FOTO E CONTROLES -->
+            <div class="col-esquerda">
+                <div class="foto-grande-radio" id="fotoGrande"></div>
+
+                <!-- CONTROLES DE MÍDIA DA RÁDIO -->
+                <div class="controles-radio">
+                    <button class="btn-play-grande" onclick="togglePlay()"><i class="fas fa-play" id="iconPlayGrande"></i></button>
+                </div>
+
+                <!-- AVALIAÇÃO EM ESTRELAS -->
+                <div class="avaliacao-estrelas">
+                    <span>Nota:</span>
+                    <div class="estrelas" id="estrelasAvaliacao">
+                        <i class="far fa-star" onclick="avaliar(1)"></i>
+                        <i class="far fa-star" onclick="avaliar(2)"></i>
+                        <i class="far fa-star" onclick="avaliar(3)"></i>
+                        <i class="far fa-star" onclick="avaliar(4)"></i>
+                        <i class="far fa-star" onclick="avaliar(5)"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA: INFORMAÇÕES E OPÇÕES -->
+            <div class="col-direita">
+                <h2 id="nomeRadio">Nome da Rádio</h2>
+                
+                <div class="botoes-acao">
+                    <button class="btn-acao">Compartilhar</button>
+                    <button class="btn-acao">Salvar</button>
+                    <button class="btn-acao">Denunciar</button>
+                </div>
+
+                <div class="info-texto">
+                    <p id="sobreRadio">
+                        Carregando informações oficiais...
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SCRIPT DA PÁGINA DE DETALHES -->
+    <script>
+        // Pega os dados da rádio que foram salvos na tela anterior
+        const radioData = JSON.parse(localStorage.getItem('radioSelecionada'));
+
+        if (radioData) {
+            document.getElementById('nomeRadio').textContent = radioData.nome;
+            
+            // Define a imagem de fundo (ou um placeholder se não tiver)
+            const imgUrl = radioData.img || 'https://via.placeholder.com/400/333/FFF?text=Sem+Foto';
+            document.getElementById('fotoGrande').style.backgroundImage = `url('${imgUrl}')`;
+
+            // Texto de "sobre" (Simulação com os dados da API)
+            document.getElementById('sobreRadio').innerHTML = `
+                <strong>${radioData.nome}</strong> é uma estação de rádio localizada em ${radioData.estado || 'Brasil'}. 
+                <br><br>
+                Esta rádio faz parte do cenário musical e informativo da região. As informações oficiais e a programação podem ser encontradas no site oficial da emissora. 
+                <br><br>
+                <em>(Informações geradas automaticamente via API Radio Browser).</em>
+            `;
+
+            // Configura o botão de play gigante
+            configurarBotaoPlay(radioData);
+        }
+
+        // FUNÇÃO PARA TOCAR A RÁDIO DENTRO DESTA PÁGINA
+        function configurarBotaoPlay(radio) {
+            const btn = document.querySelector('.btn-play-grande');
+            const icon = document.getElementById('iconPlayGrande');
+            
+            btn.onclick = () => {
+                // Envia a mensagem para o player global
+                window.parent.postMessage({ 
+                    action: 'play', 
+                    nome: radio.nome, 
+                    url: radio.url, 
+                    cor: '#333', 
+                    img: radio.img 
+                }, '*');
+                
+                // Muda o ícone para pausar (apenas visual)
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
+            };
+        }
+
+        // FUNÇÃO DE AVALIAÇÃO COM ESTRELAS
+        function avaliar(nota) {
+            const estrelas = document.querySelectorAll('.estrelas i');
+            
+            // Salva a nota no localStorage para essa rádio específica
+            if (radioData) {
+                localStorage.setItem(`nota_${radioData.nome}`, nota);
+            }
+
+            // Atualiza o visual das estrelas
+            estrelas.forEach((estrela, index) => {
+                if (index < nota) {
+                    estrela.classList.remove('far'); // Tira o contorno
+                    estrela.classList.add('fas');    // Coloca preenchida
+                    estrela.style.color = '#ffcc00'; // Cor de estrela amarela
+                } else {
+                    estrela.classList.remove('fas');
+                    estrela.classList.add('far');
+                    estrela.style.color = '#888';
+                }
+            });
+        }
+
+        // Carrega a avaliação salva (se existir)
+        if (radioData) {
+            const notaSalva = localStorage.getItem(`nota_${radioData.nome}`);
+            if (notaSalva) {
+                avaliar(parseInt(notaSalva));
+            }
+        }
+    </script>
+</body>
+</html>
