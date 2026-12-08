@@ -1,0 +1,23 @@
+# Plain static site (HTML/CSS/JS) — no framework, package manager or build step.
+# The app lives in TELA-PRINCIPAL/, whose entry page is index.HTML (uppercase extension).
+[build]
+  publish = "TELA-PRINCIPAL"
+  command = ""
+
+# Netlify only looks for a lowercase index.html as the directory index,
+# so serve the app's index.HTML at the site root.
+[[redirects]]
+  from = "/"
+  to = "/index.HTML"
+  status = 200
+
+# Make sure the uppercase .HTML entry page is served as HTML.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Type = "text/html; charset=UTF-8"
+
+[[headers]]
+  for = "/index.HTML"
+  [headers.values]
+    Content-Type = "text/html; charset=UTF-8"
