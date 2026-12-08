@@ -9,7 +9,7 @@
 </head>
 <body class="page-pesquisa">
 
-    <!-- MENU LATERAL COM HISTÓRICO -->
+    <!-- MENU LATERAL -->
     <div class="overlay-menu" id="overlayMenu" onclick="fecharMenu()"></div>
     <aside class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
@@ -22,7 +22,11 @@
                 <small id="tagUsuarioMenu">Clique para acessar</small>
             </div>
         </div>
-        <div class="sidebar-historico">
+        <div class="sidebar-historico" style="border-bottom: 2px solid #5c1010;">
+            <h4 style="color: #ff4d4d;"><i class="fas fa-heart"></i> Rádios Favoritas</h4>
+            <ul id="listaFavoritosMenu"></ul>
+        </div>
+        <div class="sidebar-historico" style="border-top: none;">
             <h4><i class="fas fa-history"></i> Ouvidas Recentemente</h4>
             <ul id="listaHistoricoOuvidas"></ul>
         </div>
@@ -41,6 +45,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal-overlay" id="modalPerfilOverlay" style="display: none;">
         <div class="modal-perfil">
             <div class="perfil-header">
@@ -53,6 +58,8 @@
                 <div class="form-group"><label>Nome de Exibição</label><input type="text" id="editNome"></div>
             </div>
             <button class="btn-salvar-perfil" onclick="salvarPerfil()">Salvar Alterações</button>
+            <!-- BOTÃO DE SAIR AQUI -->
+            <button class="btn-sair-perfil" onclick="sairDaConta()" style="width: 100%; padding: 14px; margin-top: 10px; background-color: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; border-radius: 8px; font-weight: bold; cursor: pointer;">Sair da Conta</button>
         </div>
     </div>
 
@@ -72,7 +79,7 @@
     <main class="main-pesquisa">
         <div class="search-container">
             <div class="barra-pesquisa">
-                <input type="text" id="inputPesquisa" placeholder="Procurar rádio pelo nome..." autocomplete="off">
+                <input type="text" id="inputPesquisa" placeholder="Procurar rádio..." autocomplete="off">
                 <button onclick="buscarRadiosPesquisa()"><i class="fas fa-search"></i></button>
             </div>
             <div class="historico-container" id="historicoPesquisa">

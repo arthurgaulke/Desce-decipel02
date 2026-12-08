@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- MENU LATERAL COM HISTÓRICO -->
+    <!-- MENU LATERAL -->
     <div class="overlay-menu" id="overlayMenu" onclick="fecharMenu()"></div>
     <aside class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
@@ -23,13 +23,18 @@
             </div>
         </div>
         
-        <div class="sidebar-historico">
+        <div class="sidebar-historico" style="border-bottom: 2px solid #5c1010;">
+            <h4 style="color: #ff4d4d;"><i class="fas fa-heart"></i> Rádios Favoritas</h4>
+            <ul id="listaFavoritosMenu"></ul>
+        </div>
+
+        <div class="sidebar-historico" style="border-top: none;">
             <h4><i class="fas fa-history"></i> Ouvidas Recentemente</h4>
             <ul id="listaHistoricoOuvidas"></ul>
         </div>
     </aside>
 
-    <!-- MODAIS (LOGIN E PERFIL) -->
+    <!-- MODAIS -->
     <div class="modal-overlay" id="modalLoginOverlay" style="display: none;">
         <div class="modal-login">
             <h2>Desce Decibel</h2>
@@ -51,10 +56,12 @@
             </div>
             <div class="perfil-conteudo">
                 <div class="foto-preview" id="previewFoto"><i class="fas fa-user-circle"></i></div>
-                <div class="form-group"><label>Link da Foto</label><input type="text" id="editFotoUrl" placeholder="https://exemplo.com/foto.jpg"></div>
-                <div class="form-group"><label>Nome de Exibição</label><input type="text" id="editNome" placeholder="Seu nome..."></div>
+                <div class="form-group"><label>Link da Foto</label><input type="text" id="editFotoUrl"></div>
+                <div class="form-group"><label>Nome de Exibição</label><input type="text" id="editNome"></div>
             </div>
             <button class="btn-salvar-perfil" onclick="salvarPerfil()">Salvar Alterações</button>
+            <!-- BOTÃO DE SAIR ADICIONADO AQUI -->
+            <button class="btn-sair-perfil" onclick="sairDaConta()" style="width: 100%; padding: 14px; margin-top: 10px; background-color: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; border-radius: 8px; font-weight: bold; cursor: pointer;">Sair da Conta</button>
         </div>
     </div>
 
@@ -63,6 +70,7 @@
         <div class="header-left">
             <button class="menu-btn" onclick="abrirMenu()"><i class="fas fa-bars"></i></button>
             <div class="logo"><img src="icone.png" alt="Logo" class="logo-img"><span class="nome-site">Desce Decibel</span></div>
+            
             <div class="location-selector-container">
                 <button class="location-btn" onclick="abrirPopUp()">
                     <i class="fas fa-map-marker-alt"></i><span id="textoLocalizacao">Todo o Brasil</span><i class="fas fa-chevron-down" style="font-size: 10px;"></i>
@@ -70,11 +78,19 @@
                 <div class="location-popup" id="popupLocalizacao">
                     <div class="popup-header"><h3>Escolha sua região</h3><button onclick="document.getElementById('popupLocalizacao').classList.remove('active')"><i class="fas fa-times"></i></button></div>
                     <div class="popup-content">
-                        <div class="popup-col"><h4>Estado</h4><ul class="popup-list" id="listaEstadosPopup"></ul></div>
-                        <div class="popup-col"><h4>Cidade</h4><ul class="popup-list" id="listaCidadesPopup"></ul></div>
+                        <div class="popup-col">
+                            <h4>Estado</h4>
+                            <ul class="popup-list" id="listaEstadosPopup"></ul>
+                        </div>
+                        <div class="popup-col">
+                            <h4>Cidade</h4>
+                            <input type="text" id="inputBuscaCidade" placeholder="Pesquisar cidade..." style="margin: 5px 10px; padding: 8px; border-radius: 5px; border: none; outline: none; background: #333; color: white; font-size: 13px;">
+                            <ul class="popup-list" id="listaCidadesPopup" style="height: 200px;"></ul>
+                        </div>
                     </div>
                 </div>
             </div>
+            
             <a href="#" onclick="window.parent.postMessage({ action: 'navegar', pagina: 'pesquisa.html' }, '*')" class="btn-ir-pesquisa"><i class="fas fa-search"></i> Pesquisar</a>
         </div>
         <div class="header-right" onclick="abrirPerfil()">
