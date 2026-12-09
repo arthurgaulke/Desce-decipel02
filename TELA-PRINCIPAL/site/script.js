@@ -87,9 +87,8 @@ function carregarDadosUsuario() {
 // ==========================================
 function tocarRadio(nome, urlAudio, cor, img) {
     let linkFinal = urlAudio;
-    // Se o áudio for HTTP, passa pelo proxy do Nginx
     if (urlAudio.startsWith('http://')) {
-        linkFinal = `http://localhost/audio-proxy/?url=${encodeURIComponent(urlAudio)}`;
+        linkFinal = `http://api.allorigins.win/raw?url=${encodeURIComponent(urlAudio)}`;
     }
     window.parent.postMessage({ action: 'play', nome: nome, url: linkFinal, cor: cor, img: img }, '*');
 }
@@ -150,8 +149,8 @@ let cidadeSelecionada = localStorage.getItem('cidadeGlobalAtual') || '';
 
 async function carregarEstadosPopup() {
     try {
-        // Passa pelo Nginx para evitar bloqueio do IBGE
-        const response = await fetch('http://localhost/ibge-api/localidades/estados?orderBy=nome');
+        // Pasta para ser do Gite hub pages para abrir certinho 
+        const response = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome`);
         const estados = await response.json();
         const lista = document.getElementById('listaEstadosPopup');
         lista.innerHTML = '';
@@ -176,7 +175,7 @@ async function carregarCidadesPopup(sigla) {
     lista.innerHTML = '<li>Carregando...</li>';
     document.getElementById('inputBuscaCidade').value = '';
     try {
-        const response = await fetch(`http://localhost/ibge-api/localidades/estados/${sigla}/municipios`);
+        const response = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${sigla}/municipios`);
         const cidades = await response.json();
         lista.innerHTML = '';
         cidades.sort((a, b) => a.nome.localeCompare(b.nome));
@@ -226,8 +225,8 @@ async function buscarRadiosNaApiPrincipal() {
     secaoApi.style.display = 'block';
     gridApi.innerHTML = '<p style="color: white; width: 100%; text-align: center;">Buscando rádios...</p>';
 
-    // CONEXÃO VIA NGINX (Resolve o erro de CORS)
-    let apiUrl = `http://localhost/radio-api/json/stations/search?limit=50&countrycode=BR&hidebroken=true&state=${estadoSelecionado}`;
+    // CONEXÃO VIA PAGES PARA SAIR DO LOCALHOST
+    let apiUrl = `https://de1.api.radio-browser.info/json/stations/search?limit=50&countrycode=BR&hidebroken=true&state=${estadoSelecionado}`;
     if (cidadeSelecionada) apiUrl += `&name=${cidadeSelecionada}`;
 
     try {

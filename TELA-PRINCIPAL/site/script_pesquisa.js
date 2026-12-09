@@ -188,7 +188,7 @@ async function buscarRadiosPesquisa() {
     resultadosDiv.innerHTML = '<p style="color: white; width: 100%; text-align: center;">Buscando rádios...</p>';
 
     // CONEXÃO VIA NGINX (Evita erro de CORS)
-    let apiUrl = `http://localhost/radio-api/json/stations/search?limit=30&countrycode=BR&hidebroken=true`;
+    let apiUrl = `https://de1.api.radio-browser.info/json/station/search?limite=30&countrycode=BR&hidebroken=true`;
     if (termo) apiUrl += `&name=${encodeURIComponent(termo)}`;
 
     try {
